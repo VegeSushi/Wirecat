@@ -74,7 +74,7 @@ string bytes_to_string(const uint8_t* data, int n) {
 }
 
 void forward_data(int src_fd, const char* src_name, int dst_fd, atomic<bool>& running) {
-    uint8_t buf[256];
+    uint8_t buf[2048];
 
     while (running.load()) {
         int n = read(src_fd, buf, sizeof(buf));

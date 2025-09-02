@@ -11,4 +11,6 @@ make install
 ```
 
 ## Usage
+```bash
 wirecat -a <portA> -b <portB> -r <baudrate>
+```

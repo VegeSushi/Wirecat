@@ -51,6 +51,8 @@ int open_port(const char* name, int baudrate) {
     tty.c_cc[VMIN] = 0;
     tty.c_cc[VTIME] = 1;
 
+    if (tcsetattr(fd, TCSANOW, &tty) != 0) { perror("tcsetattr"); close(fd); return -1; }
+    
     int flags = fcntl(fd, F_GETFL, 0);
     if (flags < 0) { perror("fcntl F_GETFL"); close(fd); return -1; }
     if (fcntl(fd, F_SETFL, flags | O_NONBLOCK) < 0) { perror("fcntl F_SETFL"); close(fd); return -1; }
